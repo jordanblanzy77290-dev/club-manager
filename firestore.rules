@@ -20,8 +20,9 @@ service cloud.firestore {
         && d.j is string && d.j.size() < 900000 && d.by == me() && d.at is int;
     }
     // rubrique d'un document de données
-    // module Enfants (e) : réglages, présence et SmashRoulette des groupes (kids), challenge des groupes (ch_EA, ch_EB) ; il lit aussi le calendrier du challenge (chmeta)
-    function part(d) { return d == 'sr' ? 's' : d == 'tn' ? 't' : d == 'jmeta' ? 'j' : d in ['kids', 'ch_EA', 'ch_EB'] ? 'e' : 'c'; }
+    // module Enfants (e) : réglages, présence et SmashRoulette des groupes (kids), challenge des groupes : simples (ch_EA, ch_EB) et doubles (ch_EC, ch_ED, v104) ;
+    // il lit aussi le calendrier du challenge (chmeta)
+    function part(d) { return d == 'sr' ? 's' : d == 'tn' ? 't' : d == 'jmeta' ? 'j' : d in ['kids', 'ch_EA', 'ch_EB', 'ch_EC', 'ch_ED'] ? 'e' : 'c'; }
     function dataId(d) { return d in ['chmeta', 'chhist', 'sr', 'tn', 'jmeta', 'kids'] || d.matches('ch_[A-Z]{2}'); }
     function dataRead(m, d) { return rk(m, part(d)) >= 1 || (d == 'chmeta' && rk(m, 'e') >= 1); }
     // fiches joueurs : utiles à toutes les rubriques
